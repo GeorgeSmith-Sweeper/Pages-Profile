@@ -4,7 +4,7 @@ const What = () => (
   <section id="what">
     <div className="what-header">
       <span className="what-header-title">WHAT I DO</span>
-      <span className="what-header-num">01 / 05</span>
+      <span className="what-header-num">01 / 06</span>
     </div>
     <div className="what-grid">
       <div className="what-card reveal">

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-const HOVER_SELECTOR = 'a, button, .what-card, .garage-card, .phil-item, .tag, .connect-link, .now-card';
+const HOVER_SELECTOR = 'a, button, .what-card, .garage-card, .phil-item, .tag, .connect-link, .now-card, .sw-shot, .sw-step';
 
 const Cursor = () => {
   const crossRef = useRef(null);

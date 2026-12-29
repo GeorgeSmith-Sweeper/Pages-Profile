@@ -47,7 +47,7 @@ const Now = () => (
         <div className="now-title">CURRENTLY<br /><span className="red">BUILDING</span></div>
       </div>
       <div className="now-meta">
-        Section<strong>04 / 05</strong>
+        Section<strong>05 / 06</strong>
       </div>
     </div>
     <div className="now-grid">

@@ -3,9 +3,10 @@ import React, { useEffect, useState } from 'react';
 const LINKS = [
   ['01', 'Work', '#what'],
   ['02', 'Career', '#career'],
-  ['03', 'Garage', '#garage'],
-  ['04', 'Now', '#now'],
-  ['05', 'Connect', '#connect'],
+  ['03', 'Software', '#software'],
+  ['04', 'Garage', '#garage'],
+  ['05', 'Now', '#now'],
+  ['06', 'Connect', '#connect'],
 ];
 
 const Navigation = () => {

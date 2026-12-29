@@ -6,7 +6,7 @@ const Garage = () => (
       <div className="garage-big">THE<br />GARAGE</div>
       <div className="garage-banner-right">
         <span className="garage-handle">@bklynautophile</span>
-        <span className="garage-sub">03 / 05</span>
+        <span className="garage-sub">04 / 06</span>
       </div>
     </div>
     <div className="speedo-ornament">
