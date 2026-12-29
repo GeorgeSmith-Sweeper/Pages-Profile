@@ -5,7 +5,7 @@ const LINKS = [
   ['02', 'Career', '#career'],
   ['03', 'Software', '#software'],
   ['04', 'Garage', '#garage'],
-  ['05', 'Now', '#now'],
+  ['05', 'Warehouse', '#warehouse'],
   ['06', 'Connect', '#connect'],
 ];
 

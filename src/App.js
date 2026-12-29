@@ -7,7 +7,7 @@ import What from './What';
 import Career from './Career';
 import Software from './Software';
 import Garage from './Garage';
-import Now from './Now';
+import Warehouse from './Warehouse';
 import Philosophy from './Philosophy';
 import Connect from './Connect';
 import Footer from './Footer';
@@ -25,7 +25,7 @@ const App = () => {
       <Career />
       <Software />
       <Garage />
-      <Now />
+      <Warehouse />
       <Philosophy />
       <Connect />
       <Footer />

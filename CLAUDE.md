@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Personal portfolio site for George Smith-Sweeper, deployed to GitHub Pages at the custom domain `george-smith-sweeper.com` (CNAME in `public/CNAME`, `homepage` in `package.json`). Single-page React app — no routing. Built with **Vite** (migrated off Create React App / `react-scripts`).
+Personal portfolio site for George Smith-Sweeper, deployed to GitHub Pages at the custom domain `george-smith-sweeper.com` (CNAME in `public/CNAME`, `homepage` in `package.json`). React app with one main page plus two project-log pages, each its own HTML file — no client-side routing. Built with **Vite** (migrated off Create React App / `react-scripts`).
 
 Branches:
 - `master` / `modernize` — the previous design with `react-bootstrap` and a `src/projects/` gallery of code projects (ColorStream, BattleShip, etc.).
@@ -26,10 +26,19 @@ ESLint extends `airbnb` + `plugin:react/recommended`. Several airbnb stylistic r
 Flat component layout under `src/` — no routing, no state management library, no CSS-in-JS, no UI framework. The page is one vertical scroll composed in `src/App.js`:
 
 ```
-Cursor → Navigation → Hero → Marquee → What → Career → Garage → Now → Philosophy → Connect → Footer
+Cursor → Navigation → Hero → Marquee → What → Career → Software → Garage → Warehouse → Philosophy → Connect → Footer
 ```
 
-Each section component renders an element with a stable `id` (`hero`, `what`, `career`, `garage`, `now`, `philosophy`, `connect`) targeted by the nav anchors and CTAs. Smooth scrolling is handled by `html { scroll-behavior: smooth }` — no JS scroll handlers in components.
+Each section component renders an element with a stable `id` (`hero`, `what`, `career`, `software`, `garage`, `warehouse`, `philosophy`, `connect`) targeted by the nav anchors and CTAs. The `NN / 06` counters in the section headers are hardcoded; adding or removing a section means updating them plus `LINKS` in `Navigation.js` (`App.test.js` fails if they disagree). `ProjectCard` is the dark image card shared by `Garage` and `Warehouse`; each card links to that project's log page. Smooth scrolling is handled by `html { scroll-behavior: smooth }` — no JS scroll handlers in components.
+
+### Project log pages
+
+`warehouse.html` and `f355.html` at the repo root are extra Vite entry points (`build.rollupOptions.input`), served at `/warehouse.html` and `/f355.html`. Each loads `src/warehousePage.js` / `src/f355Page.js`, which renders `ProjectLog` with data from `src/projectLogs.js` — **all log content lives in that file**. To publish a photo, import the image there and add `src` to its entry in `photos`; items without `src` are planned shots and render nothing. Page styles are in `src/project-log.css`, loaded after `index.css`.
+
+In `ProjectLog`, open/filtered state goes on `data-open` and `hidden`, never `className`: `useScrollReveal` adds `visible` directly to the DOM node and React would wipe it.
+
+The type scale is ~1.19× the Claude Design source (`html { font-size: 19px }`), so scale px/vw values up when porting from it.
+
 
 ### Cross-cutting client behavior
 
@@ -39,7 +48,7 @@ Each section component renders an element with a stable `id` (`hero`, `what`, `c
 
 ### Styling
 
-All styling lives in a single `src/index.css`. The top of that file defines a design-token system as CSS custom properties on `:root` (cream/black/mid/muted/accent colors; Anton/Barlow/IBM Plex Mono fonts; `--border` 1.5px black hairline used throughout). Prefer using those variables over hardcoded values when editing styles.
+All styling lives in `src/index.css`, plus `src/project-log.css` for the log pages. The top of that file defines a design-token system as CSS custom properties on `:root` (cream/black/mid/muted/accent colors; Anton/Barlow/IBM Plex Mono fonts; `--border` 1.5px black hairline used throughout). Prefer using those variables over hardcoded values when editing styles.
 
 Layout is plain CSS Grid + Flexbox — there is **no UI framework**. The design language is hairline borders, grid-divided cards, and `text-transform: uppercase` for nearly all titles in Anton. Hover states almost universally swap to black-bg / cream-text (or accent-bg in the Garage section).
 
@@ -47,6 +56,6 @@ Fonts are loaded via a `<link>` in `index.html` (Anton, Barlow, IBM Plex Mono �
 
 ### Tests
 
-Single smoke test at `src/__test__/App.test.js` (Vitest + jsdom) that mounts `<App />` via `createRoot` inside `act`. `src/setupTests.js` (wired in via `vite.config.js` `test.setupFiles`) stubs the browser APIs jsdom lacks but the mount effects call: `matchMedia` and `requestAnimationFrame` (Cursor) and `IntersectionObserver` (useScrollReveal). Without those stubs the passive effects throw and Vitest reports an unhandled error.
+`src/__test__/App.test.js` checks nav targets and section counters; `ProjectLog.test.js` covers the log's filters, accordion, hash links and photo hiding (Vitest + jsdom, mounted via `createRoot` inside `act`). `src/setupTests.js` (wired in via `vite.config.js` `test.setupFiles`) stubs the browser APIs jsdom lacks but the mount effects call: `matchMedia` and `requestAnimationFrame` (Cursor) and `IntersectionObserver` (useScrollReveal). Without those stubs the passive effects throw and Vitest reports an unhandled error.
 
 `react-bootstrap` (unused on this design) was removed in the Vite migration, along with `react-scripts` and the `ajv` CRA workaround.
