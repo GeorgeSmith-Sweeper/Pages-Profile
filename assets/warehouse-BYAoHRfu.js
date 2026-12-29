@@ -1,0 +1,1 @@
+import{a as t,j as o,R as e}from"./index-68vvKBRa.js";import{P as r,w as s}from"./project-log-DQUu3Dmd.js";const a=t.createRoot(document.getElementById("root"));a.render(o.jsx(e.StrictMode,{children:o.jsx(r,{log:s})}));
