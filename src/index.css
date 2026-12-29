@@ -387,7 +387,7 @@ body.menu-open .mobile-nav { transform: translateY(0); }
   display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem;
 }
 .sw-big {
-  font-family: var(--ff-head); font-size: clamp(86px, 14.26vw, 214px);
+  font-family: var(--ff-head); font-size: clamp(82px, 13.55vw, 203px);
   line-height: 0.88; text-transform: uppercase; letter-spacing: 0.01em;
 }
 .sw-site {
@@ -492,7 +492,7 @@ body.menu-open .mobile-nav { transform: translateY(0); }
 }
 .garage-big {
   font-family: var(--ff-head);
-  font-size: clamp(95px, 16.63vw, 238px);
+  font-size: clamp(82px, 13.55vw, 203px);
   line-height: 0.88; text-transform: uppercase; letter-spacing: 0.01em;
 }
 .garage-banner-right {
@@ -792,7 +792,7 @@ body.menu-open .mobile-nav { transform: translateY(0); }
 }
 .connect-title {
   font-family: var(--ff-head);
-  font-size: clamp(95px, 16.63vw, 238px);
+  font-size: clamp(82px, 13.55vw, 203px);
   line-height: 0.88; text-transform: uppercase;
 }
 .connect-title .red { color: var(--accent); }
@@ -885,6 +885,7 @@ footer {
   .tl-role { font-size: clamp(24px, 5.95vw, 38px); }
 
   /* SOFTWARE */
+  .sw-big { font-size: clamp(72px, 16.25vw, 132px); }
   .sw-banner { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 2rem 1.5rem; }
   .sw-intro { grid-template-columns: 1fr; }
   .sw-lede { border-right: none; border-bottom: var(--border); padding: 2rem 1.5rem; }
@@ -906,7 +907,7 @@ footer {
   .garage-card:last-child { border-bottom: none; }
   .garage-banner { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .garage-banner-right { align-items: flex-start; }
-  .garage-big { font-size: clamp(76px, 19.04vw, 155px); }
+  .garage-big { font-size: clamp(72px, 16.25vw, 132px); }
   .speedo-ornament { padding: 1.5rem; gap: 1rem; }
   .speedo-svg { width: 76px; height: 76px; }
   .speedo-text { font-size: clamp(33px, 9.52vw, 67px); }
@@ -944,7 +945,7 @@ footer {
 
   /* CONNECT */
   .connect-top { grid-template-columns: 1fr; padding-top: 3rem; padding-bottom: 2rem; }
-  .connect-title { font-size: clamp(76px, 19.04vw, 167px); }
+  .connect-title { font-size: clamp(72px, 16.25vw, 132px); }
   .connect-right { padding-bottom: 0; }
   .connect-links { grid-template-columns: 1fr; }
   .connect-link { border-right: none; border-bottom: var(--border); padding: 1.2rem 1.5rem; }
@@ -958,10 +959,10 @@ footer {
 @media (max-width: 560px) {
   .hero-name { font-size: clamp(64px, 19.04vw, 100px); }
   .career-big-title { font-size: clamp(57px, 19.04vw, 100px); }
-  .connect-title { font-size: clamp(67px, 21.42vw, 114px); }
-  .garage-big { font-size: clamp(62px, 21.42vw, 114px); }
+  .connect-title { font-size: clamp(59px, 20.35vw, 108px); }
+  .garage-big { font-size: clamp(59px, 20.35vw, 108px); }
   .phil-giant { font-size: clamp(43px, 14.28vw, 71px); }
-  .sw-big { font-size: clamp(62px, 21.42vw, 114px); }
+  .sw-big { font-size: clamp(59px, 20.35vw, 108px); }
   .now-stat-value { font-size: clamp(1rem, 6vw, 1.5rem); }
   .sw-stats { grid-template-columns: 1fr; }
   .sw-stat { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.15); }

@@ -32,7 +32,7 @@ const Garage = () => (
         <circle cx="45" cy="45" r="43" stroke="#0a0a0a" strokeWidth="1" strokeDasharray="8 6" />
         <circle cx="45" cy="45" r="22" stroke="#0a0a0a" strokeWidth="1" />
       </svg>
-      <span className="speedo-text">SELF-TAUGHT · EVERY BOLT · GEARHEAD ·&nbsp;</span>
+      <span className="speedo-text">GEARHEAD · SELF-TAUGHT</span>
     </div>
     <div className="garage-intro reveal">
       <p className="garage-intro-lede">
