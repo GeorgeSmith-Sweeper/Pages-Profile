@@ -32,7 +32,7 @@ const Career = () => (
   <section id="career">
     <div className="career-header">
       <div className="career-header-left reveal">
-        <div className="career-header-num">02 / 05</div>
+        <div className="career-header-num">02 / 06</div>
         <div className="career-big-title">CAREER<br />PATH</div>
       </div>
       <div className="career-header-right reveal rd1">

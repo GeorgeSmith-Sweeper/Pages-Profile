@@ -7,6 +7,10 @@ export default defineConfig({
   build: {
     // Match CRA's output dir so `npm run deploy` (gh-pages -d build) keeps working.
     outDir: 'build',
+    // The two project logs are real pages of their own, not client-side routes.
+    rollupOptions: {
+      input: ['index.html', 'warehouse.html', 'f355.html'],
+    },
   },
   // This project keeps JSX in .js files (see CLAUDE.md). Teach esbuild to parse
   // those as JSX instead of plain JS, both for source and dep pre-bundling.
