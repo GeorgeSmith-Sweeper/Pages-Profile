@@ -14,6 +14,10 @@ class IntersectionObserverStub {
 }
 global.IntersectionObserver = IntersectionObserverStub;
 
+if (!Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = () => {};
+}
+
 if (!window.matchMedia) {
   window.matchMedia = (query) => ({
     matches: false,
